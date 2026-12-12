@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block c %}
+<h3 class="fw-bold mb-3">{{ 'Editar' if editar else 'Nuevo' }} · {{ m.titulo }}</h3>
+<form method="post" class="card card-body col-md-6">
+{% for c in m.cols if not c.pk %}
+ <div class="mb-3"><label class="form-label fw-semibold">{{ c.label }}{% if c.req %} <span class="text-danger">*</span>{% endif %}</label>
+ {% if c.fk %}
+  <select name="{{ c.name }}" class="form-select" required>
+   {% for o in ops[c.name] %}<option value="{{ o.id }}" {{ 'selected' if fila[c.name]|string == o.id|string }}>{{ o.id }} - {{ o.nombre }}</option>{% endfor %}
+  </select>
+ {% else %}
+  <input name="{{ c.name }}" value="{{ fila[c.name]|fmt }}" class="form-control"
+   type="{{ 'number' if c.tipo=='number' else 'email' if c.tipo=='email' else 'text' }}"
+   {% if c.req %}required{% endif %}
+   {% if c.maxlen %}maxlength="{{ c.maxlen }}"{% endif %}
+   {% if c.tipo=='number' %}step="{{ '1' if c.entero else '0.01' }}"{% if c.minv is not none %} min="{{ c.minv }}"{% endif %}{% if c.maxv is not none %} max="{{ c.maxv }}"{% endif %}{% endif %}
+   {% if c.patron and c.tipo!='email' %}pattern="{{ c.patron }}" title="{{ c.msg }}"{% endif %}>
+ {% endif %}</div>
+{% endfor %}
+ <small class="text-muted mb-3"><span class="text-danger">*</span> Campo obligatorio</small>
+ <div><button class="btn btn-primary">Guardar</button> <a class="btn btn-secondary" href="{{ url_for('lista', mod=mod) }}">Cancelar</a></div>
+</form>
+{% endblock %}

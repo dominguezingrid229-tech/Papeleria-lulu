@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block c %}
+<h3>Reportes</h3>
+{% for titulo, obj, filas, error in res %}
+<h5 class="mt-4">{{ titulo }} <small class="text-muted">({{ obj }})</small></h5>
+{% if error %}<div class="alert alert-warning">{{ error }}</div>
+{% else %}<div class="table-responsive"><table class="table table-sm table-striped bg-white">
+ <thead class="table-dark"><tr>{% for k in (filas[0].keys() if filas else []) %}<th>{{ k }}</th>{% endfor %}</tr></thead>
+ <tbody>{% for r in filas %}<tr>{% for v in r.values() %}<td>{{ v|fmt }}</td>{% endfor %}</tr>
+ {% else %}<tr><td class="text-muted">Sin datos</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endfor %}
+{% endblock %}

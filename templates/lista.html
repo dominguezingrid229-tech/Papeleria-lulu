@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block c %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+ <h3 class="fw-bold mb-0">{{ m.titulo }}</h3>
+ <div class="d-flex gap-2">
+  <input id="q" class="form-control" style="width:240px" placeholder="🔍 Buscar...">
+  <a class="btn btn-primary text-nowrap" href="{{ url_for('nuevo', mod=mod) }}"><i class="bi bi-plus-lg me-1"></i>Nuevo</a>
+ </div>
+</div>
+<div class="card"><div class="card-body"><div class="table-responsive"><table class="table table-hover align-middle" id="tabla">
+<thead><tr>{% for c in m.cols %}<th>{{ c.label }}</th>{% endfor %}<th class="text-end">Acciones</th></tr></thead>
+<tbody>{% for r in filas %}<tr>
+ {% for c in m.cols %}<td>{{ r[c.name]|fmt }}</td>{% endfor %}
+ <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-warning" href="{{ url_for('editar', mod=mod, rid=r[m.pk]) }}"><i class="bi bi-pencil"></i> Editar</a>
+  <form method="post" action="{{ url_for('eliminar', mod=mod, rid=r[m.pk]) }}" class="d-inline" onsubmit="return confirm('¿Eliminar este registro?')">
+   <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Eliminar</button></form></td></tr>
+{% else %}<tr><td colspan="{{ m.cols|length + 1 }}" class="text-center text-muted py-4">Sin registros</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+{% endblock %}
+{% block js %}
+<script>
+document.getElementById('q').addEventListener('keyup', function(){
+  const t = this.value.toLowerCase();
+  document.querySelectorAll('#tabla tbody tr').forEach(r => r.style.display = r.textContent.toLowerCase().includes(t) ? '' : 'none');
+});
+</script>
+{% endblock %}

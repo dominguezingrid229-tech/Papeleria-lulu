@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block c %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+ <div><h3 class="fw-bold mb-0">Ventas realizadas</h3><div class="text-muted">Registro agrupado por día</div></div>
+ {% if vende %}<a class="btn btn-primary" href="{{ url_for('venta') }}"><i class="bi bi-cart-plus me-1"></i>Nueva venta</a>{% endif %}
+</div>
+
+<form class="card card-body mb-4" method="get">
+ <div class="row g-2 align-items-end">
+  <div class="col-md-3"><label class="form-label small fw-semibold">Desde</label><input type="date" name="desde" value="{{ desde }}" class="form-control"></div>
+  <div class="col-md-3"><label class="form-label small fw-semibold">Hasta</label><input type="date" name="hasta" value="{{ hasta }}" class="form-control"></div>
+  <div class="col-md-6 d-flex gap-2 flex-wrap">
+   <button class="btn btn-primary"><i class="bi bi-funnel me-1"></i>Filtrar</button>
+   <a class="btn btn-outline-secondary" href="{{ url_for('compras', desde=hoy_iso, hasta=hoy_iso) }}">Solo hoy</a>
+   <a class="btn btn-outline-secondary" href="{{ url_for('compras') }}">Ver todas</a>
+  </div>
+ </div>
+</form>
+
+<div class="row g-3 mb-4">
+ <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Total en el periodo</div><div class="fs-3 fw-bold text-success">${{ '{:,.2f}'.format(gran_total) }}</div></div></div></div>
+ <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Ventas registradas</div><div class="fs-3 fw-bold">{{ n_ventas }}</div></div></div></div>
+ <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Días con ventas</div><div class="fs-3 fw-bold">{{ grupos|length }}</div></div></div></div>
+</div>
+
+{% for g in grupos %}
+<div class="card mb-3">
+ <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <div><i class="bi bi-calendar-event text-primary me-2"></i><span class="fw-bold">{{ g.etiqueta }}</span>
+   {% if g.es_hoy %}<span class="badge bg-success ms-2">Hoy</span>{% endif %}</div>
+  <div><span class="badge bg-light text-dark border me-2">{{ g.ventas|length }} venta(s)</span>
+   <span class="fw-bold text-success fs-5">${{ '{:,.2f}'.format(g.total) }}</span></div>
+ </div>
+ <div class="card-body pt-2"><div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Folio</th><th>Hora</th><th>Cliente</th><th>Empleado</th><th>Pago</th><th class="text-end">Total</th><th></th></tr></thead>
+  <tbody>{% for r in g.ventas %}<tr>
+   <td class="fw-semibold">#{{ r.id_compra }}</td>
+   <td>{{ r.fecha.strftime('%H:%M') if (r.fecha.hour or r.fecha.minute) else '—' }}</td>
+   <td>{{ r.cliente or ('Cliente ' ~ r.id_cliente) }}</td>
+   <td>{{ r.empleado or ('Empleado ' ~ r.id_empleado) }}</td>
+   <td><span class="badge bg-{{ 'success' if r.metodo_pago=='EFECTIVO' else 'primary' }}-subtle text-{{ 'success' if r.metodo_pago=='EFECTIVO' else 'primary' }}-emphasis">{{ 'Efectivo' if r.metodo_pago=='EFECTIVO' else 'Transferencia' }}</span></td>
+   <td class="text-end fw-semibold">${{ '{:,.2f}'.format(r.total) }}</td>
+   <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('detalle', cid=r.id_compra) }}">Ver detalle</a></td>
+  </tr>{% endfor %}</tbody></table></div></div>
+</div>
+{% else %}
+<div class="card"><div class="card-body text-center text-muted py-5"><i class="bi bi-inbox fs-1"></i><div class="mt-2">No hay ventas en este periodo.</div></div></div>
+{% endfor %}
+{% endblock %}

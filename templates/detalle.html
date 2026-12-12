@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block c %}
+<h3>Detalle de la compra #{{ cid }}</h3>
+<table class="table bg-white"><thead class="table-dark"><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr></thead><tbody>
+{% for r in filas %}<tr><td>{{ r.nombre }}</td><td>${{ '%.2f'|format(r.precio) }}</td><td>{{ r.cantidad }}</td><td>${{ '%.2f'|format(r.subtotal) }}</td></tr>
+{% else %}<tr><td colspan="4" class="text-muted text-center">Sin productos registrados</td></tr>{% endfor %}
+</tbody></table>
+<a class="btn btn-secondary" href="{{ url_for('compras') }}">Volver</a>
+{% endblock %}

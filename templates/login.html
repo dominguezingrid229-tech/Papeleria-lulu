@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block login %}
+<div style="min-height:100vh;background:linear-gradient(135deg,#2e1065,#6d28d9 55%,#c026d3);display:flex;align-items:center;justify-content:center;padding:1rem">
+ <div class="card p-4" style="width:100%;max-width:400px">
+  <div class="text-center mb-4">
+   <div class="d-inline-flex align-items-center justify-content-center mb-2" style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#6d28d9,#c026d3);color:#fff;font-size:1.8rem"><i class="bi bi-pencil-fill"></i></div>
+   <h3 class="fw-bold mb-0">Papelería LULU</h3>
+   <small class="text-muted">Sistema de ventas e inventario</small>
+  </div>
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<div class="alert alert-{{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+  <form method="post">
+   <label class="form-label small fw-semibold">Usuario</label>
+   <div class="input-group mb-3"><span class="input-group-text bg-white"><i class="bi bi-person"></i></span><input name="usuario" class="form-control" required autofocus></div>
+   <label class="form-label small fw-semibold">Contraseña</label>
+   <div class="input-group mb-4"><span class="input-group-text bg-white"><i class="bi bi-lock"></i></span><input name="clave" type="password" class="form-control" required></div>
+   <button class="btn btn-primary w-100 py-2 fw-semibold">Iniciar sesión</button>
+  </form>
+  <p class="text-center text-muted small mt-3 mb-0">Accede con tu usuario de Oracle</p>
+ </div>
+</div>
+{% endblock %}
