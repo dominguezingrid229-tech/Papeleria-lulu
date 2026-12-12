@@ -1,6 +1,6 @@
 # Sistema Papelería LULU (Flask + Oracle)
 
-1. Ejecuta tu script `Papeleria_LULU_SQL_corregido.sql` y luego `permisos_app.sql` (como SYSTEM).
+1. Ejecuta tu script `Papeleria_LULU_SQL.sql` y luego `permisos_app.sql` (como SYSTEM).
 2. Instala Python 3.9+ y las dependencias:
        pip install -r requirements.txt
 3. Configura la conexión (ajusta el servicio: XE, ORCL, FREEPDB1, etc.):
